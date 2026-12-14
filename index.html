@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#031327" />
+  <meta name="description" content="Open a letter from Xiang, light up a snowy night, and make a Christmas wish." />
+  <title>Xiang's Christmas Tree.com</title>
+  <meta property="og:site_name" content="Xiang's Christmas Tree.com" />
+  <meta property="og:title" content="Xiang's Christmas Tree.com" />
+  <meta property="og:type" content="website" />
+  <meta property="og:description" content="Open a Christmas letter from Xiang and hang a wish on our tree." />
+  <meta name="apple-mobile-web-app-title" content="Xiang's Christmas Tree" />
+  <link rel="icon" type="image/svg+xml" href="/snowflake.svg" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <main id="world" data-state="closed" data-theme="0">
+    <picture id="landscape" aria-hidden="true">
+      <source media="(max-aspect-ratio: 73/100)" srcset="/images/winter.webp">
+      <source media="(max-aspect-ratio: 13/10)" srcset="/images/midsnow.webp">
+      <source media="(min-aspect-ratio: 21/10)" srcset="/images/pano.webp">
+      <img src="/images/alpine.webp" id="valley" fetchpriority="high" alt="" draggable="false">
+    </picture>
+    <div id="haze"></div>
+    <canvas id="tree" aria-label="Christmas tree" hidden></canvas>
+    <div id="vignette"></div>
+    <canvas id="air" aria-hidden="true"></canvas>
+
+    <header>
+      <h1><img src="/snowflake.svg" width="38" height="38" alt=""><span>Xiang's Christmas Tree<small>.com</small></span></h1>
+      <nav class="controls" aria-label="Controls">
+        <button id="music" class="circle" data-label="play"><i data-icon="music"></i></button>
+        <button id="language" class="pill" aria-label="切换到中文" title="切换到中文"><i data-icon="globe"></i><span>EN</span></button>
+        <button id="full" class="circle" data-label="full"><i data-icon="expand"></i></button>
+      </nav>
+    </header>
+
+    <section id="intro" aria-label="A Christmas Letter for You">
+      <div id="mail">
+        <div class="envelope-part lining"></div>
+        <div class="envelope-part flap">
+          <div class="outer"><span id="caption"></span></div>
+          <div class="inner"></div>
+        </div>
+        <div class="envelope-part pocket"></div>
+        <div class="wax">
+          <img class="sprig" draggable="false" src="/images/sprig.webp" alt="">
+          <img class="seal" draggable="false" src="/images/seal.webp" alt="">
+        </div>
+        <button id="open" data-label="open">
+          <span class="prompt"><span data-copy="open">Click to Open</span></span>
+        </button>
+      </div>
+      <div id="front" aria-hidden="true"><div class="pocket envelope-part"></div></div>
+      <article id="paper" aria-hidden="true">
+        <div class="leaf top"></div><div class="leaf bottom"></div>
+        <div class="letter-ink">
+          <div class="letter-crest"><img src="/snowflake.svg" alt=""></div>
+          <h2 id="greeting"></h2>
+          <div id="blessing"></div>
+          <div id="signature"></div>
+          <div id="year"></div>
+          <button id="enter" class="primary" disabled><span data-copy="enter"></span><i data-icon="arrow"></i></button>
+        </div>
+      </article>
+      <button id="skip"><span data-copy="skip">Skip Intro</span><i data-icon="arrow"></i></button>
+    </section>
+
+    <section id="wonderland" hidden>
+      <div id="guide"></div>
+      <div class="dock">
+        <button id="inbox" aria-haspopup="dialog"><i data-icon="mail"></i><span data-copy="letters"></span><b id="mailCount" hidden></b></button>
+        <button id="theme" data-label="theme" aria-haspopup="true" aria-expanded="false"><i data-icon="palette"></i><span data-copy="theme"></span></button>
+        <button id="write" aria-haspopup="dialog"><i data-icon="pen"></i><span data-copy="write"></span></button>
+        <button id="snapshot" data-label="photo"><i data-icon="camera"></i><span data-copy="photo"></span></button>
+        <button id="reset" data-label="reset"><i data-icon="reset"></i><span data-copy="reset"></span></button>
+      </div>
+      <div id="themes" hidden>
+        <button data-preset="0"><b></b><span data-copy="gold"></span></button>
+        <button data-preset="1"><b></b><span data-copy="ice"></span></button>
+        <button data-preset="2"><b></b><span data-copy="rose"></span></button>
+      </div>
+    </section>
+    <aside id="videoPlayer" hidden aria-label="Mariah Carey · Merry Christmas">
+      <div id="videoSlot"></div>
+      <div class="album-info">
+        <button id="videoClose" data-label="closePlayer"><i data-icon="x"></i></button>
+        <strong>All I Want for Christmas Is You</strong>
+        <span id="trackStatus" role="status"></span>
+        <a id="album" target="_blank" rel="noopener noreferrer">YouTube Music <i data-icon="arrow"></i></a>
+      </div>
+    </aside>
+    <canvas id="spark" aria-hidden="true"></canvas>
+    <output id="toast" hidden></output>
+  </main>
+  <dialog id="composer" aria-labelledby="composeTitle">
+    <button class="close circle" data-label="close"><i data-icon="x"></i></button>
+    <div class="letter-crest"><img src="/snowflake.svg" alt=""></div>
+    <h2 id="composeTitle" data-copy="compose"></h2>
+    <form>
+      <label for="greetText" id="audience"></label>
+      <textarea id="greetText" rows="4" maxlength="300" required></textarea>
+      <div class="byline"><input type="text" id="sender" maxlength="24" autocomplete="off"><span id="wordCount"></span></div>
+      <p class="error" role="alert" hidden></p>
+      <button type="submit" class="primary"><i data-icon="mail"></i><span id="sendText"></span></button>
+    </form>
+    <button id="wish"><i data-icon="lock"></i><span data-copy="privateWish"></span></button>
+  </dialog>
+  <dialog id="mailbox" aria-labelledby="mailTitle">
+    <button class="close circle" data-label="close"><i data-icon="x"></i></button>
+    <div class="letter-crest"><img src="/snowflake.svg" alt=""></div>
+    <h2 id="mailTitle" data-copy="onTree"></h2>
+    <p id="syncState" aria-live="polite"></p>
+    <div id="allLetters"></div>
+    <footer class="mailActions">
+      <button id="again" data-copy="again"></button>
+      <button class="primary" id="mailWrite"><i data-icon="pen"></i><span data-copy="write"></span></button>
+    </footer>
+  </dialog>
+  <dialog id="reader" aria-labelledby="readerTitle">
+    <button class="close circle" data-label="close"><i data-icon="x"></i></button>
+    <div class="letter-crest"><img src="/snowflake.svg" alt=""></div>
+    <h2 id="readerTitle" data-copy="fromTree"></h2>
+    <div id="letterScroll">
+      <p id="readText" dir="auto"></p>
+      <p id="readAuthor" dir="auto"></p>
+      <div id="readDate"></div>
+    </div>
+    <p class="error" role="alert" hidden></p>
+    <footer class="mailActions">
+      <button id="toBox"><i data-icon="mail"></i><span data-copy="letters"></span></button>
+      <button id="withdraw" hidden></button>
+      <button id="readNext" data-copy="next"></button>
+    </footer>
+  </dialog>
+  <dialog id="wishes" aria-labelledby="wishTitle">
+    <button class="close circle" data-label="close"><i data-icon="x"></i></button>
+    <div class="letter-crest"><img src="/snowflake.svg" alt=""></div>
+    <h2 id="wishTitle" data-copy="yourWish"></h2>
+    <form>
+      <label for="thought" data-copy="local"></label>
+      <textarea maxlength="300" id="thought" rows="5" required></textarea>
+      <div class="formActions">
+        <button id="erase" type="button" data-copy="erase"></button>
+        <span id="counter"></span>
+      </div>
+      <button type="submit" class="primary"><i data-icon="star"></i><span data-copy="save"></span></button>
+    </form>
+  </dialog>
+  <dialog id="photo" aria-labelledby="photoTitle">
+    <button class="close circle" data-label="close"><i data-icon="x"></i></button>
+    <h2 id="photoTitle" data-copy="postcard"></h2>
+    <img id="preview" alt="">
+    <a id="download" class="primary" download><i data-icon="download"></i><span data-copy="download"></span></a>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

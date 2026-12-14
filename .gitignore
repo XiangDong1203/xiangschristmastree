@@ -1,0 +1,14 @@
+node_modules/
+.data/
+.env*
+dist/
+.vercel/
+.wrangler/
+.openai/
+.npmrc
+*.pem
+*.key
+*.pfx
+.DS_Store
+Xiang-Christmas.html
+*.log
