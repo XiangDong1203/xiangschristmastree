@@ -1,6 +1,6 @@
 # Xiang's Christmas Tree 使用与部署指南
 
-[打开圣诞树](https://xiang-christmas-tree-2026.cosmic-goby-6004.chatgpt.site/) · [回到项目首页](README.md)
+[打开圣诞树](https://xiangdong1203.github.io/xiangschristmastree/) · [原站](https://xiang-christmas-tree-2026.cosmic-goby-6004.chatgpt.site/) · [回到项目首页](README.md)
 
 私人愿望和撤回凭证保存在发信时的浏览器和域名下。请在原来发信的网址取下旧信。
 

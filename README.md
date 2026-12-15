@@ -1,10 +1,10 @@
 # Xiang's Christmas Tree.com
 
-[打开圣诞树](https://xiang-christmas-tree-2026.cosmic-goby-6004.chatgpt.site/) · [使用和部署指南](GUIDE.md) · [美术与音乐来源](ASSETS.md)
+[打开圣诞树](https://xiangdong1203.github.io/xiangschristmastree/) · [使用和部署指南](GUIDE.md) · [美术与音乐来源](ASSETS.md)
 
 拆开火漆封住的圣诞信，看手写签名落在纸上。进入雪夜后，转动圣诞树，读一封枝头的来信，或把自己的祝福挂上去。
 
-[![雪夜里的圣诞树、暖光木屋和挂在树上的信封](preview/Wonderland.jpg)](https://xiang-christmas-tree-2026.cosmic-goby-6004.chatgpt.site/)
+[![雪夜里的圣诞树、暖光木屋和挂在树上的信封](preview/Wonderland.jpg)](https://xiangdong1203.github.io/xiangschristmastree/)
 
 ## 在树下可以做什么
 
