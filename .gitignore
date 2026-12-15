@@ -3,12 +3,17 @@ node_modules/
 .env*
 dist/
 .vercel/
-.wrangler/
 .openai/
-.npmrc
+.wrangler/
 *.pem
 *.key
-*.pfx
+.npmrc
 .DS_Store
 Xiang-Christmas.html
 *.log
+# Never commit owner credentials or mailbox records
+*Admin-Key.txt
+admin-key.txt
+admin.sha256
+letters.json
+letters.json.*.tmp

@@ -1,4 +1,4 @@
-import { createHash, randomUUID } from 'node:crypto'
+import { createHash, randomUUID, timingSafeEqual } from 'node:crypto'
 import { mkdir, readFile, rename, rmdir, stat, unlink, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { setTimeout as wait } from 'node:timers/promises'
@@ -8,6 +8,8 @@ const perMinute = 10
 const maxBytes = 4096
 const statuses = {
   invalid: 400,
+  unauthorized: 401,
+  admin_disabled: 503,
   forbidden: 403,
   not_found: 404,
   method: 405,
@@ -24,6 +26,33 @@ const reject = (code) => {
 }
 const hash = (s) => createHash('sha256').update(s).digest('hex')
 const publicLetter = ({ id, author, message, createdAt }) => ({ id, author, message, createdAt })
+const idPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+
+// 管理权限仅来自请求头。环境变量中只存放高熵管理密钥的 SHA-256 摘要。
+function requireAdmin(req, env) {
+  const { host, origin, authorization } = req.headers
+  const secure =
+    req.socket?.encrypted || (env.VERCEL && req.headers['x-forwarded-proto'] === 'https')
+  const local =
+    !env.VERCEL &&
+    /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(host) &&
+    ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket?.remoteAddress)
+  const site = req.headers['sec-fetch-site']
+  if (
+    !host ||
+    (!secure && !local) ||
+    (site && site !== 'same-origin' && site !== 'none') ||
+    (origin !== undefined && origin !== (secure ? 'https://' : 'http://') + host) ||
+    (!origin && req.method !== 'GET')
+  )
+    reject('forbidden')
+  const expected = env.CHRISTMAS_ADMIN_SHA256
+  if (!/^[0-9a-f]{64}$/.test(expected)) reject('admin_disabled')
+  const key = /^Bearer ([a-f0-9]{64})$/.exec(authorization)?.[1]
+  if (!key || !timingSafeEqual(Buffer.from(hash(key)), Buffer.from(expected)))
+    reject('unauthorized')
+  if (req.method !== 'GET' && req.method !== 'DELETE') reject('method')
+}
 
 // 同时兼容 Vercel 已解析的 JSON 和 Node/Vite 原生请求流。
 async function parseBody(req) {
@@ -55,31 +84,46 @@ async function parseBody(req) {
   }
 }
 
-async function parseChange(req) {
+async function parseChange(req, admin) {
   const origin = req.headers.origin
   if (origin && !['http://' + req.headers.host, 'https://' + req.headers.host].includes(origin))
     reject('forbidden')
-  const { id, key, author = '', message } = (await parseBody(req)) ?? {}
-  if (
-    typeof id !== 'string' ||
-    !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id) ||
-    typeof key !== 'string' ||
-    !/^[0-9a-f]{64}$/i.test(key)
-  )
-    reject('invalid')
+  const body = (await parseBody(req)) ?? {}
+  const { id, key, author = '', message, createdAt } = body
+  if (typeof id !== 'string' || !idPattern.test(id)) reject('invalid')
+  if (admin) {
+    if (
+      typeof createdAt !== 'string' ||
+      !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(createdAt)
+    )
+      reject('invalid')
+    return { id: id.toLowerCase(), adminDeleteAt: createdAt }
+  }
+  if (Object.hasOwn(body, 'admin')) reject('unauthorized')
+  if (typeof key !== 'string' || !/^[0-9a-f]{64}$/i.test(key)) reject('invalid')
   const owner = hash(key.toLowerCase())
   const change = { id: id.toLowerCase(), owner }
   if (req.method === 'DELETE') return change
   if (typeof author !== 'string' || typeof message !== 'string') reject('invalid')
   const name = author.trim().replace(/\s+/g, ' ')
   const text = message.trim().replace(/\r\n?/g, '\n')
-  if (!text || text.length > 300 || name.length > 24 || /[\x00-\x08\x0b-\x1f\x7f]/.test(name + text))
+  if (
+    !text ||
+    text.length > 300 ||
+    name.length > 24 ||
+    /[\x00-\x08\x0b-\x1f\x7f]/.test(name + text)
+  )
     reject('invalid')
   // 仅按服务端可见的来源临时限流。信件中不记录 IP 或撤回密钥。
   const client =
     (process.env.VERCEL && req.headers['x-real-ip']) || req.socket?.remoteAddress || 'unknown'
   change.throttle = hash(client)
-  change.letter = { id: change.id, author: name, message: text, createdAt: new Date().toISOString() }
+  change.letter = {
+    id: change.id,
+    author: name,
+    message: text,
+    createdAt: new Date().toISOString(),
+  }
   return change
 }
 
@@ -143,7 +187,9 @@ async function local(change) {
       records.unshift({ ...letter, owner })
     } else {
       if (i < 0) reject('not_found')
-      if (records[i].owner !== owner) reject('forbidden')
+      if (change.adminDeleteAt) {
+        if (records[i].createdAt !== change.adminDeleteAt) reject('not_found')
+      } else if (records[i].owner !== owner) reject('forbidden')
       records.splice(i, 1)
     }
     await writeFile(tmp, JSON.stringify(records), { flag: 'wx', mode: 0o600, flush: true })
@@ -159,7 +205,9 @@ async function local(change) {
 const mutate = `
 local old = redis.call("HGET",KEYS[1],ARGV[1])
 if old then
-  if redis.call("HGET",KEYS[2],ARGV[1]) ~= ARGV[2] then
+  if ARGV[6]~="" then
+    if cjson.decode(old).createdAt~=ARGV[6] then return "not_found" end
+  elseif redis.call("HGET",KEYS[2],ARGV[1]) ~= ARGV[2] then
     if ARGV[3]=="" then return "forbidden" else return "duplicate" end
   end
   if ARGV[3]~="" then return old end
@@ -190,10 +238,11 @@ async function remote(url, token, change) {
       prefix + 'owners',
       prefix + 'rate:' + (change.throttle || 'delete'),
       change.id,
-      change.owner,
+      change.owner || '',
       change.letter ? JSON.stringify(change.letter) : '',
       String(limit),
       String(perMinute),
+      change.adminDeleteAt || '',
     ]
   }
   const response = await fetch(url, {
@@ -227,13 +276,16 @@ export default async function handler(req, res) {
       res.setHeader('Allow', 'GET, POST, DELETE')
       reject('method')
     }
-    const change = req.method === 'GET' ? null : await parseChange(req)
     const env = process.env
+    const admin = req.headers.authorization !== undefined
+    if (admin) requireAdmin(req, env)
+    const change = req.method === 'GET' ? null : await parseChange(req, admin)
     const upstash = env.UPSTASH_REDIS_REST_URL || env.UPSTASH_REDIS_REST_TOKEN
     const url = upstash ? env.UPSTASH_REDIS_REST_URL : env.KV_REST_API_URL
     const token = upstash ? env.UPSTASH_REDIS_REST_TOKEN : env.KV_REST_API_TOKEN
     const { status = 200, ...payload } =
       env.VERCEL || url || token ? await remote(url, token, change) : await local(change)
+    if (admin && !change) payload.admin = true
     res.statusCode = status
     res.end(JSON.stringify(payload))
   } catch (err) {

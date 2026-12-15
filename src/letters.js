@@ -3,10 +3,10 @@ import './letters.css'
 
 const $ = (s) => document.querySelector(s)
 const local = location.protocol === 'file:'
-// Only the GitHub Pages build uses the public tree's cross-origin mailbox.
-const mailboxURL = import.meta.env.MODE === 'pages'
-  ? 'https://xiang-christmas-tree-2026.cosmic-goby-6004.chatgpt.site/api/letters'
-  : '/api/letters'
+const mailboxURL =
+  import.meta.env.MODE === 'pages'
+    ? 'https://xiang-christmas-tree-2026.cosmic-goby-6004.chatgpt.site/api/letters'
+    : '/api/letters'
 const words = {
   en: {
     letters: 'Letters',
@@ -152,7 +152,11 @@ export function createMailbox({ scene, storage, t, toast, dismiss, language, spa
       const art = view('span', 'miniMail')
       const sign = view('b', '', byline(item))
       sign.dir = 'auto'
-      card.append(art, sign, view('small', '', (mine(item.id) ? t('yours') + ' · ' : '') + date(item)))
+      card.append(
+        art,
+        sign,
+        view('small', '', (mine(item.id) ? t('yours') + ' · ' : '') + date(item)),
+      )
       card.onclick = () => {
         box.close()
         scene.focusLetter(item.id)
@@ -287,7 +291,8 @@ export function createMailbox({ scene, storage, t, toast, dismiss, language, spa
   function lock(flag) {
     busy = flag
     body.readOnly = author.readOnly = flag
-    for (const btn of document.querySelectorAll('#reader button,#composer button')) btn.disabled = flag
+    for (const btn of document.querySelectorAll('#reader button,#composer button'))
+      btn.disabled = flag
     count()
   }
   for (const el of [composer, reader]) {
@@ -362,6 +367,12 @@ export function createMailbox({ scene, storage, t, toast, dismiss, language, spa
   document.addEventListener('visibilitychange', refresh)
   window.addEventListener('focus', refresh)
   window.addEventListener('storage', refresh)
+  if ('BroadcastChannel' in window && !local) {
+    const channel = new BroadcastChannel('xiang.mailbox')
+    channel.onmessage = (event) => {
+      if (event.data === 'refresh') refresh()
+    }
+  }
   function translate() {
     $('#audience').textContent = t(local ? 'offlineNotice' : 'publicNotice')
     author.placeholder = t('sender')

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'"
+    />
+    <title>信件管理 · Xiang's Christmas Tree</title>
+    <link rel="icon" href="./snowflake.svg" />
+    <link rel="stylesheet" href="./admin.css" />
+    <script src="./admin.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="./" class="brand"><img src="./snowflake.svg" alt="" />Xiang's Christmas Tree</a>
+      <nav>
+        <button id="language">EN</button>
+        <a href="./" class="home" data-t="home">返回圣诞树</a>
+        <button id="logout" hidden data-t="exit">退出管理</button>
+      </nav>
+    </header>
+    <main>
+      <p id="demo" hidden data-t="preview"></p>
+      <section id="gate" class="glass">
+        <div class="crest"><img src="./snowflake.svg" alt="" /></div>
+        <h1 data-t="title">信件管理</h1>
+        <p class="sub" data-t="subtitle">查看和管理挂在圣诞树上的公开祝福</p>
+        <form id="signIn" autocomplete="off">
+          <label for="secret" data-t="label">站长密钥</label>
+          <input
+            type="password"
+            id="secret"
+            autocomplete="off"
+            maxlength="128"
+            required
+            spellcheck="false"
+            autocapitalize="none"
+          />
+          <button class="primary" type="submit" data-t="unlock">进入管理页</button>
+          <p id="signError" class="error" role="alert" hidden></p>
+        </form>
+        <p class="muted" data-t="timeout">15 分钟内无操作会自动退出</p>
+      </section>
+      <section id="panel" hidden>
+        <div class="topline">
+          <h1 data-t="title">信件管理</h1>
+          <button id="refresh">
+            <svg viewBox="0 0 24 24"><path d="M20 9A8.5 8.5 0 1 0 20 16M20 4v5h-5" /></svg>
+            <span data-t="refresh">刷新</span>
+          </button>
+        </div>
+        <div id="board" class="glass">
+          <section id="listPane">
+            <div class="head">
+              <div class="flex">
+                <h2 data-t="inbox">公开来信</h2>
+                <b id="total"></b>
+                <button id="sort"></button>
+              </div>
+              <label class="search">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="10" cy="10" r="6.8" />
+                  <path d="m15 15 6 6" />
+                </svg>
+                <input type="search" id="query" autocomplete="off" maxlength="300" />
+              </label>
+            </div>
+            <div id="list"></div>
+            <p id="noResults" hidden></p>
+          </section>
+          <section id="detail">
+            <button id="back" data-t="back">‹ 全部来信</button>
+            <article id="paper" hidden>
+              <div class="crest"><img src="./snowflake.svg" alt="" /></div>
+              <div class="ink">
+                <p id="text" dir="auto"></p>
+                <strong id="author" dir="auto"></strong>
+                <time id="date"></time>
+              </div>
+              <div class="ornament">✦</div>
+            </article>
+            <div id="blank">
+              <img src="./snowflake.svg" alt="" />
+              <p data-t="noneSelected">选择一封信，查看完整祝福</p>
+            </div>
+            <button class="danger" id="remove" hidden>
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"
+                />
+              </svg>
+              <span data-t="remove">删除这封信</span>
+            </button>
+          </section>
+        </div>
+        <footer>
+          <span id="lastSync"></span>
+          <span data-t="privacy">只显示公开信件，私人愿望仅保存在访客自己的设备上。</span>
+        </footer>
+        <p id="status" role="status" hidden></p>
+      </section>
+    </main>
+    <dialog id="confirm" aria-labelledby="confirmTitle" aria-describedby="notice">
+      <h2 id="confirmTitle" data-t="sure">确定永久删除这封信？</h2>
+      <div class="sample">
+        <b id="who" dir="auto"></b>
+        <p id="excerpt" dir="auto"></p>
+      </div>
+      <p id="notice" data-t="notice">这封信将从所有人的树和信箱中移除，删除后无法恢复。</p>
+      <p id="deleteError" class="error" role="alert" hidden></p>
+      <div class="buttons">
+        <button id="cancel" data-t="cancel" autofocus>取消</button>
+        <button id="destroy" data-t="destroy">确认删除</button>
+      </div>
+    </dialog>
+  </body>
+</html>

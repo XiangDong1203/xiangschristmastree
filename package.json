@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "admin:key": "node scripts/admin-key.mjs",
+    "test:admin": "node test/admin.mjs",
     "build": "vite build",
     "build:pages": "vite build --mode pages --outDir docs && node scripts/pages.mjs",
     "preview": "vite preview",

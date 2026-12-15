@@ -1,140 +1,62 @@
 # Xiang's Christmas Tree.com
 
-[打开圣诞树](https://xiangdong1203.github.io/xiangschristmastree/) · [原站](https://xiang-christmas-tree-2026.cosmic-goby-6004.chatgpt.site)
+[打开圣诞树](https://xiang-christmas-tree-2026.cosmic-goby-6004.chatgpt.site/) · [使用和部署指南](GUIDE.md) · [美术与音乐来源](ASSETS.md)
 
-GitHub Pages 和原站共用同一个公开信箱。私人愿望和取下信件所需的凭证保存在发信时的浏览器和域名下。请在原来发信的网址取下旧信。
+拆开火漆封住的圣诞信，看手写签名落在纸上。进入雪夜后，转动圣诞树，读一封枝头的来信，或把自己的祝福挂上去。
 
-## GitHub Pages
+[![雪夜里的圣诞树、暖光木屋和挂在树上的信封](preview/Wonderland.jpg)](https://xiang-christmas-tree-2026.cosmic-goby-6004.chatgpt.site/)
 
-网站从 `main` 分支的 `/docs` 目录发布。运行 `npm ci` 后，用 `npm run build:pages` 生成这份静态网站。更新时连同源码一起提交 `docs/` 下的变更。普通的 `npm run build` 仍生成供其他平台使用的 `dist/`。
+## 在树下可以做什么
 
-只有 Pages 构建会访问原站的公开信箱。自行部署另一棵树时，请在 `src/letters.js` 里修改 `mailboxURL`，使用自己的信箱服务并在服务端允许新网站的来源。仓库中不包含访客信件或数据库密钥。
+| 操作 | 效果 |
+| --- | --- |
+| 拖动树身，滚动鼠标或双指缩放 | 从不同角度寻找信封，查看彩球和礼物 |
+| 点树上的信封或打开「信箱」 | 阅读公开祝福，查看所有访客来信 |
+| 选择「写祝福」 | 署名或匿名挂信，也可以只给自己许个愿 |
+| 轻触夜空 | 在点击的位置放烟花 |
+| 切换主题、拍照 | 选择暖金、银霜或玫瑰色调，保存一张 PNG 圣诞明信片 |
 
-## 直接体验
+**公开信会被其他访客看到。** 私人愿望只保存在当前浏览器中。要取下自己挂的信，请用发信时的设备、浏览器和网址打开它。站长可单独登录管理页，按署名或正文搜索、核对并删除指定公开信件。
 
-如果拿到的是 `Xiang-Christmas.html`，在电脑上用 Chrome 或 Edge 直接打开即可。手机上建议打开部署后的 HTTPS 网址。某些聊天软件只提供静态文件预览，在系统浏览器中打开才能体验交互。
+<details>
+<summary>查看开场信封</summary>
 
-每次进入都会看到信封。点击信封或 **Click to Open**，等待火漆松开、封口翻起、信纸舒展、祝福和签名写完。按 **Enter Christmas Wonderland** 进入树景。**Skip Intro** 随时可用。背景音乐在进入树景时开始，如果你已手动暂停，则保持安静。
+![开场的复古纸质信封与火漆印章](preview/Envelope.jpg)
 
-| 操作 | 电脑 | 手机 |
-| --- | --- | --- |
-| 旋转 | 按住并左右拖动，或按左右方向键 | 单指左右滑动 |
-| 缩放 | 滚轮、加减键 | 双指捏合或张开 |
-| 烟花 | 点击场景任意位置 | 轻触场景 |
-| 挂信 | 点击 Write，写下祝福，可选署名，确认挂上树 | 轻触底部写祝福 |
-| 读信 | 点击树上的信封或打开 Letters | 轻触信封或信箱 |
-| 许愿 | Write → Keep a wish private，保存在浏览器中 | 写祝福 → 只给自己许个愿 |
-| 拍照 | Photo → Save photo | 拍照后保存，浏览器若打开图片可长按收藏 |
-| 主题 | Theme 中选择暖金烛光、银霜月夜或玫瑰圣诞 | 轻触主题图标 |
-| 重新开始 | Letters → Open the letter again 重看开场，Reset view 复原视角 | 信箱 → 重温圣诞信 |
+</details>
 
-顶部的音符控制音乐，地球按钮切换中英文，四角图标切换全屏。手机竖屏在进入树景后显示全屏按钮。部分移动浏览器限制网页全屏。系统若启用了减少动态效果，开信过程会缩短。
+## 本地运行
 
-## 共享祝福和音乐
-
-- 公开的信最多 300 个字符，署名可留空，最多 24 个字符。任何拿到链接的人都能阅读，署名没有身份验证。请勿填写联系方式、地址等隐私信息。树上自带的第一封信是原有开场祝福。
-- 发布后，撤回凭证保存在发布者的当前浏览器中。打开自己写的信，点两次取下按钮即可撤回。清除浏览器数据后将失去该凭证。私人愿望不会自动转为公开信。
-- 信件大约每 10 秒刷新一次。最多存放 500 封访客来信，按来源每分钟限制 10 次发送。为保证可读性，立体树上同时显示最多 24 个挂件。其余信件可从信箱查看。
-- 已发布的 Sites 版使用独立的 Cloudflare D1 数据库。Vite 本地开发及预览默认写入项目的 `.data/letters.json`，离线 HTML 双击打开时仅在浏览器保存。请勿提交本机数据目录。发给朋友时直接使用上面的公网地址。
-- 背景音乐使用 [Mariah Carey《All I Want for Christmas Is You》1994 年专辑原唱](https://www.youtube.com/watch?v=fRyhqobl0sk)。进入或跳过开场后从约第 5 秒起播。顶部音符可暂停或继续。关闭播放器也会暂停。若浏览器限制自动播放，可直接点播放器里的 ▶。播放需要能访问 YouTube。直接双击离线 HTML 时请使用卡片上的 YouTube Music 链接。
-
-## 本地开发
-
-建议使用 Node.js 22.12 以上或 Node.js 24。解压源码，在包含 `package.json` 的 `xiang-christmas` 文件夹内打开终端。首次安装依赖需要网络。
+使用 Node.js 24 和 npm。在终端执行以下命令，打开 Vite 打印的本机地址。
 
 ```sh
+git clone https://github.com/XiangDong1203/xiangschristmastree.git
+cd xiangschristmastree
 npm ci
 npm run dev
 ```
 
-在浏览器中打开终端打印的 Local 地址，通常为 [http://localhost:5173/](http://localhost:5173/)。按 Ctrl+C 停止服务。在 Windows PowerShell 中若运行策略阻止 npm.ps1，请使用 `npm.cmd ci` 和 `npm.cmd run dev`。
+本地开发使用独立的 `.data/letters.json`。若要体验管理功能，首次启动前运行 `npm run admin:key`，然后打开本机站点的 `/admin.html`。密钥位于 `.data/admin-key.txt`，请勿将它提交到仓库。
 
-要在同一可信局域网的手机上调试，可运行 `npm run dev -- --host`，用手机访问终端显示的 Network 地址。源码中的 `index.html` 使用 ES 模块，需要经 Vite 提供。
+## 构建与测试
 
-### 构建和预览
-
-```sh
-npm run build
-npm run preview
-```
-
-生产文件位于 `dist/`，预览地址通常为 [http://localhost:4173/](http://localhost:4173/)。
-
-### 重新生成离线版
-
-```sh
-npm run standalone
-```
-
-这条命令会构建项目并在项目根目录写出 `Xiang-Christmas.html`，覆盖该目录中上一次生成的同名文件。修改配置后请重新执行。分享时只需要这个 HTML 文件。离线脚本按当前锁定的 Vite 构建结构打包，新增资源或更改构建拆包方式时请同步调整 `scripts/standalone.mjs`。
-
-## 更换祝福、署名和年份
-
-编辑 [src/config.js](src/config.js) 开头的 `letter` 对象。
-
-| 配置 | 用途 |
+| 命令 | 用途 |
 | --- | --- |
-| `year` | 默认为 2026，会更新信纸和照片的年份 |
-| `signature` | 默认为 Xiang Dong，与提供的手写图一致 |
-| `en` 和 `zh` 的 `title` | 信封标题，竖线表示换行 |
-| `greeting` | 信纸大标题 |
-| `lines` | 祝福正文，每个字符串是一行。建议三行短句 |
-| `labels` | 操作按钮与提示文案 |
+| `npm run build` | 生成 `dist/`，用于普通静态资源部署或 Vercel |
+| `npm run preview` | 在本机预览构建结果 |
+| `npm run build:pages` | 更新 GitHub Pages 使用的 `docs/` 目录 |
+| `npm run standalone` | 打包可直接打开的单文件 HTML，信件保存在本机 |
+| `npm run test:admin` | 使用隔离数据验证站长权限、删除保护和访客撤回 |
 
-专属签名按图片拆为 10 条 SVG 路径，位于 [src/signature.js](src/signature.js)。每笔按长度计算书写时长。改成其他名字时自动使用手写字体。若希望新名字也保留个人笔迹，需要同时替换 `pen` 路径、对应姓名判断和 SVG 的 `viewBox`。
+## 项目结构
 
-公开部署前请确认你愿意展示个人签名。项目没有包含原始签名照片，网页访问者仍可以看到并提取描摹后的 SVG 路径。
+- [Three.js 场景](src/scene.js) 与 [圣诞树模型](src/tree.js) 负责灯光、挂件、旋转和缩放。
+- [开场动画](src/intro.js) 搭配 [SVG 笔迹](src/signature.js)。祝福、签名和年份在 [配置文件](src/config.js) 中修改。
+- [访客信箱](src/letters.js) 与 [管理页](public/admin.html) 通过服务器接口读写公开信件。源码包含 [本机和 Vercel 接口](api/letters.js) 及 [Cloudflare Worker 和 D1 表结构](server/)。
+- [音乐模块](src/music.js) 通过 YouTube 官方播放器播放 Mariah Carey 的《All I Want for Christmas Is You》。需要联网，部分浏览器需手动点击播放。
 
-## 部署到 Vercel
+## 部署说明
 
-下面的源码包支持自行部署另一棵树。若使用 Vercel 的共享信箱，请在项目的环境变量中配置 [Upstash Redis REST](https://upstash.com/docs/redis/features/restapi) 提供的 `UPSTASH_REDIS_REST_URL` 和 `UPSTASH_REDIS_REST_TOKEN`，或者 `KV_REST_API_URL` 和 `KV_REST_API_TOKEN`。不要使用 VITE_ 前缀或将凭据写入前端。没有配置存储时，Vercel 的信箱接口会返回 503，不会假装已发布成功。公网 Sites 链接已自带数据库，无需另行配置。
+GitHub Pages 仅托管静态页面。本项目的 Pages 构建连接原站信箱，管理操作在信箱服务器上进行。复制项目时，请先替换 [信箱地址](src/letters.js)、[管理页跳转地址](scripts/pages.mjs) 和 [服务端允许的来源](server/worker.js)，再部署自己的服务。
 
-### 方式一 · 导入 Git 仓库
-
-1. 将解压后的项目作为仓库提交到自己的 GitHub、GitLab 或 Bitbucket，包含 `package-lock.json`、`public`、`scripts` 和 `src`。依赖目录和构建产物已经在 `.gitignore` 中排除。
-2. 登录 [Vercel](https://vercel.com/new)，从 Git 仓库导入项目。如果仓库外面还有一层目录，将 Root Directory 设为包含 `package.json` 的目录。
-3. 选择 Vite。构建命令使用 `npm run build`，输出目录使用 `dist`，安装命令可用 `npm ci`。确认已配置共享信箱需要的变量。
-4. 点击 Deploy。完成后打开生成的 HTTPS 地址，分别在手机和电脑上测试一次开信、音乐、旋转、许愿和拍照。后续提交到生产分支即可触发重新构建。
-
-详细配置可参阅 [Vercel 的 Vite 部署文档](https://vercel.com/docs/frameworks/frontend/vite) 和 [Vite 静态部署指南](https://vite.dev/guide/static-deploy.html#vercel)。
-
-### 方式二 · Vercel CLI
-
-在源码根目录执行以下命令，按提示登录、选择自己的账号和项目，先检查预览地址。
-
-```sh
-npx vercel login
-npx vercel
-```
-
-确认预览符合预期后再发布生产版。
-
-```sh
-npx vercel --prod
-```
-
-生产选项详见 [Vercel CLI 部署说明](https://vercel.com/docs/cli/deploy)。这里提供的是部署步骤，源码包中没有绑定任何 Vercel 账号或域名。
-
-## 数据与兼容性
-
-- 网站使用 LocalStorage 的 `xiang.wish`、`xiang.language` 和 `xiang.theme`。每个浏览器、每个站点保留一条可修改或删除的愿望，最多 300 个字符。愿望不会上传，也不出现在照片中。清理站点数据会清除记录。更换设备、域名、端口或移动离线文件后可能无法读取原记录。
-- 若禁用本地存储，保存愿望时会显示提示。若浏览器禁止自动播放，点击音乐按钮即可再次尝试。部分设备还受静音设置影响。
-- 实时立体树依赖 WebGL 2。不可用时显示从同一模型渲染的静态树，仍可阅读信件、许愿、播放音乐、拍照和放烟花。要旋转并查看动态树灯，请启用浏览器图形加速并使用支持 WebGL 2 的浏览器。
-- 使用图片与字体现有的本地路径可确保 Canvas 正常导出。若替换为外部地址，请配置跨域资源权限。
-
-## 代码索引
-
-| 文件 | 职责 |
-| --- | --- |
-| `index.html`、`src/style.css`、`src/controls.css` | 开场、信纸、响应式界面和弹窗 |
-| `src/main.js`、`src/icons.js` | 界面事件、存储、全屏、语言、主循环 |
-| `src/intro.js`、`src/signature.js` | 开信时间轴、折页、钢笔路径和过渡 |
-| `src/scene.js`、`src/tree.js`、`src/tree/` | Three.js 相机、交互、松针、灯饰、挂球、树顶星和礼物 |
-| `src/atmosphere.js`、`src/fireworks.js` | 多层飘雪、金粉、火花轨迹 |
-| `src/letters.js`、`src/letters.css`、`src/hangingLetters.js` | 写信、读信、撤回、信箱和 3D 信封挂件 |
-| `api/letters.js` | Vite 与 Vercel 信件接口 |
-| `src/music.js` | YouTube 官方播放器与原唱音轨的播放、暂停和循环控制 |
-| `src/postcard.js` | 当帧树景、雪花、烟花与年份合成 PNG |
-| `public/` | 本地美术资源、字体和许可文本 |
-
-图像生成说明、最终提示词和字体来源见 [ASSETS.md](ASSETS.md)。
+部署 Vercel 版需配置 Redis。站长密钥的 SHA-256 摘要仅通过服务端环境变量 `CHRISTMAS_ADMIN_SHA256` 配置。具体步骤见 [部署指南](GUIDE.md)。
