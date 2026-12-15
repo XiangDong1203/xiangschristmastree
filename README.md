@@ -1,33 +1,35 @@
 # Xiang's Christmas Tree.com
 
-[打开圣诞树](https://xiangdong1203.github.io/xiangschristmastree/) · [使用和部署指南](GUIDE.md) · [美术与音乐来源](ASSETS.md)
+[Visit the Christmas tree](https://xiangdong1203.github.io/xiangschristmastree/) · [Setup and deployment guide (Chinese)](GUIDE.md) · [Art and music credits (Chinese)](ASSETS.md)
 
-拆开火漆封住的圣诞信，看手写签名落在纸上。进入雪夜后，转动圣诞树，读一封枝头的来信，或把自己的祝福挂上去。
+Break the wax seal and watch a handwritten signature appear on the page. Then step into a snowy alpine village, turn the 3D Christmas tree, and open a letter tucked among the branches. Leave a wish of your own for the next visitor to find.
 
-[![雪夜里的圣诞树、暖光木屋和挂在树上的信封](preview/Wonderland.jpg)](https://xiangdong1203.github.io/xiangschristmastree/)
+[![A Christmas tree decorated with lights and letters in a snowy village at night](preview/Wonderland.jpg)](https://xiangdong1203.github.io/xiangschristmastree/)
 
-## 在树下可以做什么
+## Explore the tree
 
-| 操作 | 效果 |
+| What you want to do | How to do it |
 | --- | --- |
-| 拖动树身，滚动鼠标或双指缩放 | 从不同角度寻找信封，查看彩球和礼物 |
-| 点树上的信封或打开「信箱」 | 阅读公开祝福，查看所有访客来信 |
-| 选择「写祝福」 | 署名或匿名挂信，也可以只给自己许个愿 |
-| 轻触夜空 | 在点击的位置放烟花 |
-| 切换主题、拍照 | 选择暖金、银霜或玫瑰色调，保存一张 PNG 圣诞明信片 |
+| Look around | Drag to rotate the tree. Use the scroll wheel or pinch to zoom. |
+| Read a letter | Select an envelope on the tree or open **Letters** to browse all public messages. |
+| Leave a wish | Select **Write**, add an optional name, then choose **Hang on the tree** or **Keep a wish private**. |
+| Launch fireworks | Click or tap anywhere in the sky. |
+| Save a postcard | Choose **Candlelight**, **Silver Frost**, or **Rose Noël**, then select **Photo** to save a PNG. |
 
-**公开信会被其他访客看到。** 私人愿望只保存在当前浏览器中。要取下自己挂的信，请用发信时的设备、浏览器和网址打开它。站长可单独登录管理页，按署名或正文搜索、核对并删除指定公开信件。
+**Anyone with the site link can read public letters.** Private wishes stay in your browser. To take down a letter you posted, open it on the same device, in the same browser, and at the same site address you used to post it.
+
+The site owner can sign in to a separate management page to search public letters by name or message, review them, and delete individual letters.
 
 <details>
-<summary>查看开场信封</summary>
+<summary>Preview the opening letter</summary>
 
-![开场的复古纸质信封与火漆印章](preview/Envelope.jpg)
+![A vintage Christmas envelope closed with a red wax seal](preview/Envelope.jpg)
 
 </details>
 
-## 本地运行
+## Run locally
 
-使用 Node.js 24 和 npm。在终端执行以下命令，打开 Vite 打印的本机地址。
+Use Node.js 24 and npm. Run the following commands, then open the local URL that Vite prints in your terminal.
 
 ```sh
 git clone https://github.com/XiangDong1203/xiangschristmastree.git
@@ -36,27 +38,29 @@ npm ci
 npm run dev
 ```
 
-本地开发使用独立的 `.data/letters.json`。若要体验管理功能，首次启动前运行 `npm run admin:key`，然后打开本机站点的 `/admin.html`。密钥位于 `.data/admin-key.txt`，请勿将它提交到仓库。
+The development server stores letters in `.data/letters.json`, separate from the live mailbox.
 
-## 构建与测试
+To try the management page, stop the dev server, run `npm run admin:key` once, and restart it with `npm run dev`. Open `/admin.html` on the local site and sign in with the key from `.data/admin-key.txt`. **Never commit this key.**
 
-| 命令 | 用途 |
+## Build and test
+
+| Command | Purpose |
 | --- | --- |
-| `npm run build` | 生成 `dist/`，用于普通静态资源部署或 Vercel |
-| `npm run preview` | 在本机预览构建结果 |
-| `npm run build:pages` | 更新 GitHub Pages 使用的 `docs/` 目录 |
-| `npm run standalone` | 打包可直接打开的单文件 HTML，信件保存在本机 |
-| `npm run test:admin` | 使用隔离数据验证站长权限、删除保护和访客撤回 |
+| `npm run build` | Build the front end in `dist/` for static hosting or Vercel. |
+| `npm run preview` | Preview the production build locally. |
+| `npm run build:pages` | Rebuild the `docs/` directory for GitHub Pages. |
+| `npm run standalone` | Create a single HTML file that stores letters in the browser. |
+| `npm run test:admin` | Test owner permissions, deletion safeguards, and guest withdrawals using isolated data. |
 
-## 项目结构
+## Project structure
 
-- [Three.js 场景](src/scene.js) 与 [圣诞树模型](src/tree.js) 负责灯光、挂件、旋转和缩放。
-- [开场动画](src/intro.js) 搭配 [SVG 笔迹](src/signature.js)。祝福、签名和年份在 [配置文件](src/config.js) 中修改。
-- [访客信箱](src/letters.js) 与 [管理页](public/admin.html) 通过服务器接口读写公开信件。源码包含 [本机和 Vercel 接口](api/letters.js) 及 [Cloudflare Worker 和 D1 表结构](server/)。
-- [音乐模块](src/music.js) 通过 YouTube 官方播放器播放 Mariah Carey 的《All I Want for Christmas Is You》。需要联网，部分浏览器需手动点击播放。
+- The [Three.js scene](src/scene.js) and [tree model](src/tree.js) handle lighting, decorations, rotation, and zoom.
+- The [opening animation](src/intro.js) draws the signature using [SVG strokes](src/signature.js). Edit the [configuration](src/config.js) to change the greeting, signature, or year.
+- The [guest mailbox](src/letters.js) and [management page](public/admin.html) share a server API. The repository includes the [local and Vercel implementation](api/letters.js) and the [Cloudflare Worker and D1 schema](server/).
+- The [music player](src/music.js) streams Mariah Carey's *All I Want for Christmas Is You* through the official YouTube player. Playback requires internet access. Some browsers require you to press play.
 
-## 部署说明
+## Deployment
 
-GitHub Pages 仅托管静态页面。本项目的 Pages 构建连接原站信箱，管理操作在信箱服务器上进行。复制项目时，请先替换 [信箱地址](src/letters.js)、[管理页跳转地址](scripts/pages.mjs) 和 [服务端允许的来源](server/worker.js)，再部署自己的服务。
+**GitHub Pages** serves the static site from `docs/`. This build connects to the original site's shared mailbox, and the mailbox server handles all management requests. If you deploy your own tree, update the [mailbox URL](src/letters.js), [management page redirect](scripts/pages.mjs), and [allowed origin](server/worker.js) to point to your own services.
 
-部署 Vercel 版需配置 Redis。站长密钥的 SHA-256 摘要仅通过服务端环境变量 `CHRISTMAS_ADMIN_SHA256` 配置。具体步骤见 [部署指南](GUIDE.md)。
+**Vercel** requires Redis for the shared mailbox. Set the server-side environment variable `CHRISTMAS_ADMIN_SHA256` to the SHA-256 digest of the owner key. Keep the key itself out of the client bundle and repository. See the [deployment guide (Chinese)](GUIDE.md) for setup instructions.
